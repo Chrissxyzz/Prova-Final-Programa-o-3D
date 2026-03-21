@@ -1,0 +1,83 @@
+[gd_scene format=3 uid="uid://cxdk6aql7ipil"]
+
+[ext_resource type="Script" uid="uid://rycslfx3g6jt" path="res://scripts/player.gd" id="1_tbiax"]
+[ext_resource type="PackedScene" uid="uid://di7k63n2qc1rl" path="res://cenas/projetilMAGO.tscn" id="2_kthid"]
+[ext_resource type="PackedScene" uid="uid://gev2c2q4oepg" path="res://Pacotinho de Assets/BlenderAulas3D/buddybuddy.glb" id="2_r1bsm"]
+[ext_resource type="AudioStream" uid="uid://cyort2s0kvdue" path="res://sounds/810183__mokasza__shine.mp3" id="4_xojfc"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_6swcx"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_tbiax"]
+font_size = 25
+
+[node name="Player" type="CharacterBody3D" unique_id=1563265083 groups=["player"]]
+transform = Transform3D(0.6049989, 0.0004019708, -0.0010442542, -0.00041267584, 0.60496795, -0.006214029, 0.0010400701, 0.0062147314, 0.6049671, 0, 0, 0)
+script = ExtResource("1_tbiax")
+cena_magia = ExtResource("2_kthid")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=568009354]
+transform = Transform3D(1.6528927, -0.0006537266, -0.00034773117, 0.0007181555, 1.6044067, 0.39740637, 0.00018035481, -0.39740658, 1.6044073, 0.010387872, 5.737597, 11.457041)
+
+[node name="Pivot" type="Node3D" parent="." unique_id=1119687204]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+
+[node name="mago" parent="Pivot" unique_id=1862933682 instance=ExtResource("2_r1bsm")]
+
+[node name="Skeleton3D" parent="Pivot/mago/Armação" parent_id_path=PackedInt32Array(1862933682, 884072626) index="0" unique_id=19280193]
+bones/0/position = Vector3(0, -0.82377124, 0)
+bones/0/rotation = Quaternion(0.7071068, 0, -0.7071068, 0)
+bones/2/rotation = Quaternion(-0.6771095, -3.378694e-08, -5.9887164e-08, 0.7358823)
+bones/3/rotation = Quaternion(-0.0073865675, 8.562468e-08, 0.65819293, 0.75281304)
+bones/4/rotation = Quaternion(0.0064801453, 3.701397e-09, 0.089013614, 0.99600935)
+bones/6/rotation = Quaternion(-0.6771096, 1.770372e-08, 4.5088473e-08, 0.7358822)
+bones/7/rotation = Quaternion(-0.0073863775, 1.3382791e-07, -0.65819293, 0.75281304)
+bones/8/rotation = Quaternion(0.0064801937, -5.7833113e-08, -0.08901362, 0.99600935)
+bones/13/rotation = Quaternion(5.6478605e-08, -4.452462e-08, 0.8802162, 0.474573)
+bones/14/rotation = Quaternion(5.43911e-08, -1.2430958e-07, 0.11533636, 0.9933265)
+bones/14/scale = Vector3(1, 0.99999994, 1)
+bones/15/rotation = Quaternion(-5.6478605e-08, -4.452462e-08, 0.8802162, -0.474573)
+bones/16/rotation = Quaternion(5.43911e-08, 1.2430958e-07, -0.11533636, 0.9933265)
+bones/16/scale = Vector3(1, 0.99999994, 1)
+
+[node name="Magia" type="Marker3D" parent="Pivot" unique_id=1325009324]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 0.9999985, 0, 8.742278e-08, 0, -1, -0.06869972, 0.38966778, 1.7111946)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2139625498]
+transform = Transform3D(3.315, 0, 0, 0, 3.315, 0, 0, 0, 3.315, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_6swcx")
+debug_color = Color(0, 0.6, 0.69803923, 1)
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1969141977]
+
+[node name="Label" type="Label" parent="HUD" unique_id=220991819]
+visible = false
+offset_left = 118.0
+offset_top = 1.0
+offset_right = 221.0
+offset_bottom = 50.0
+label_settings = SubResource("LabelSettings_tbiax")
+
+[node name="ButtonSair" type="Button" parent="HUD" unique_id=616061048]
+offset_right = 62.0
+offset_bottom = 41.0
+text = "sair"
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1237782218]
+transform = Transform3D(1.6528823, 0.0004887007, -0.0058486015, 0.0035590208, -1.3931965, 0.88940704, -0.004666725, -0.8894143, -1.393189, -0.023756038, 6.4264197, -11.289542)
+light_color = Color(0.58431375, 0.7490196, 0.85882354, 1)
+light_bake_mode = 1
+sky_mode = 1
+
+[node name="SONS" type="Node3D" parent="." unique_id=256913401]
+
+[node name="SomAtaque" type="AudioStreamPlayer" parent="SONS" unique_id=566547378]
+stream = ExtResource("4_xojfc")
+
+[node name="TimerHUD" type="Timer" parent="." unique_id=1269516174]
+wait_time = 2.0
+one_shot = true
+
+[connection signal="pressed" from="HUD/ButtonSair" to="." method="_on_button_sair_pressed"]
+[connection signal="timeout" from="TimerHUD" to="." method="_on_timer_hud_timeout"]
+
+[editable path="Pivot/mago"]

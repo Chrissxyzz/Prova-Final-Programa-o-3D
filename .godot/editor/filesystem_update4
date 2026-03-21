@@ -1,0 +1,15 @@
+res://cenas/inimigo_simples.tscn
+res://texture/NightSkyHDRI003_1K/NightSkyHDRI003_1K.tres
+res://scripts/inimigo_simples.gd
+res://cenas/mundo.tscn
+res://cenas/inimigo_perseguidor.tscn
+res://scripts/inimigo_perseguidor.gd
+res://scripts/player.gd
+res://cenas/inimigo_atirador.tscn
+res://cenas/projetil.tscn
+res://scripts/projetil.gd
+res://cenas/fim.tscn
+res://scripts/fim.gd
+res://cenas/player.tscn
+res://cenas/menu.tscn
+res://cenas/tela_vitoria.tscn

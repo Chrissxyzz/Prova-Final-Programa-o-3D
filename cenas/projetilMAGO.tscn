@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://di7k63n2qc1rl"]
+
+[ext_resource type="Script" uid="uid://b671b0npj2pm7" path="res://scripts/projetil_mago.gd" id="1_ra7vm"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_o7030"]
+albedo_color = Color(2.117753e-06, 0.749896, 0.89989793, 1)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_wj5pp"]
+
+[node name="ProjetilMAGO" type="Area3D" unique_id=1438180778]
+script = ExtResource("1_ra7vm")
+velocidade = 20.0
+
+[node name="CSGSphere3D" type="CSGSphere3D" parent="." unique_id=1429323370]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
+material = SubResource("StandardMaterial3D_o7030")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1016644117]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
+shape = SubResource("SphereShape3D_wj5pp")
+debug_color = Color(0, 0, 0, 1)
+
+[node name="Timer" type="Timer" parent="." unique_id=1992440895]
+one_shot = true
+autostart = true
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

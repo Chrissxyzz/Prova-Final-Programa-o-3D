@@ -1,0 +1,22 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://cvrthth828nfa"]
+
+[ext_resource type="Texture2D" uid="uid://dx3bryeqp2wt1" path="res://texture/Ground068_1K-JPG/Ground068_1K-JPG_AmbientOcclusion.jpg" id="AmbientOcclusion"]
+[ext_resource type="Texture2D" uid="uid://b4u7mf6kk655b" path="res://texture/Ground068_1K-JPG/Ground068_1K-JPG_Color.jpg" id="Color"]
+[ext_resource type="Texture2D" uid="uid://08laht7b6hb5" path="res://texture/Ground068_1K-JPG/Ground068_1K-JPG_Displacement.jpg" id="Displacement"]
+[ext_resource type="Texture2D" uid="uid://caqph8ic4ypto" path="res://texture/Ground068_1K-JPG/Ground068_1K-JPG_NormalGL.jpg" id="NormalGL"]
+[ext_resource type="Texture2D" uid="uid://b076jcy8f2pp7" path="res://texture/Ground068_1K-JPG/Ground068_1K-JPG_Roughness.jpg" id="Roughness"]
+
+[resource]
+albedo_texture = ExtResource("Color")
+roughness_texture = ExtResource("Roughness")
+roughness_texture_channel = 4
+normal_enabled = true
+normal_texture = ExtResource("NormalGL")
+ao_enabled = true
+ao_texture = ExtResource("AmbientOcclusion")
+ao_texture_channel = 4
+heightmap_enabled = true
+heightmap_scale = 1.0
+heightmap_texture = ExtResource("Displacement")
+uv1_scale = Vector3(0.07, 0.07, 0.07)
+uv1_triplanar = true

@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://77ovc8lygo0s"]
+
+[ext_resource type="Script" uid="uid://d1117b3t0krkl" path="res://scripts/tela_derrota.gd" id="1_iikij"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_7l7ja"]
+font_size = 79
+
+[node name="TelaDerrota" type="Control" unique_id=575485907]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_iikij")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=823189180]
+layout_mode = 0
+offset_right = 1152.0
+offset_bottom = 648.0
+color = Color(0, 0, 0, 1)
+
+[node name="Label" type="Label" parent="." unique_id=383391781]
+layout_mode = 0
+offset_left = 152.0
+offset_top = 108.0
+offset_right = 491.0
+offset_bottom = 217.0
+text = "MORREU"
+label_settings = SubResource("LabelSettings_7l7ja")
+
+[node name="ButtonMENU" type="Button" parent="." unique_id=836332038]
+layout_mode = 0
+offset_left = 224.0
+offset_top = 295.0
+offset_right = 424.0
+offset_bottom = 391.0
+theme_override_font_sizes/font_size = 43
+text = "MENU"
+
+[connection signal="pressed" from="ButtonMENU" to="." method="_on_button_menu_pressed"]

@@ -1,0 +1,23 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://c2uvnt5aph6wu"]
+
+[ext_resource type="Texture2D" uid="uid://b4bsqjxk773b4" path="res://texture/Metal025_1K-JPG/Metal025.png" id="1_ibct0"]
+[ext_resource type="Texture2D" uid="uid://doklgohw2ogrr" path="res://texture/Metal025_1K-JPG/Metal025_1K-JPG_Displacement.jpg" id="Displacement"]
+[ext_resource type="Texture2D" uid="uid://ycuavudltagp" path="res://texture/Metal025_1K-JPG/Metal025_1K-JPG_Metalness.jpg" id="Metalness"]
+[ext_resource type="Texture2D" uid="uid://c3ufk4k50a1ew" path="res://texture/Metal025_1K-JPG/Metal025_1K-JPG_NormalGL.jpg" id="NormalGL"]
+[ext_resource type="Texture2D" uid="uid://do0808pjh5r26" path="res://texture/Metal025_1K-JPG/Metal025_1K-JPG_Roughness.jpg" id="Roughness"]
+
+[resource]
+albedo_texture = ExtResource("1_ibct0")
+metallic = 1.0
+metallic_texture = ExtResource("Metalness")
+metallic_texture_channel = 4
+roughness_texture = ExtResource("Roughness")
+roughness_texture_channel = 4
+normal_enabled = true
+normal_texture = ExtResource("NormalGL")
+heightmap_enabled = true
+heightmap_scale = 1.0
+heightmap_texture = ExtResource("Displacement")
+uv1_scale = Vector3(0.195, 0.195, 0.195)
+uv1_offset = Vector3(0.495, 0, 0)
+uv1_triplanar_sharpness = 61.819897

@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://dmalwuekkh7i"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jggx3"]
+albedo_color = Color(0.31, 0.14983334, 0, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0a2hk"]
+albedo_color = Color(4.6205523e-06, 0.35806516, 0.028872674, 1)
+
+[node name="arvore" type="Node3D" unique_id=260155917]
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="." unique_id=40181457]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 0.6291504, 0)
+use_collision = true
+radius = 0.13085938
+height = 2.2583008
+material = SubResource("StandardMaterial3D_jggx3")
+
+[node name="CSGSphere3D" type="CSGSphere3D" parent="." unique_id=81989211]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 4.1485395, 0)
+use_collision = true
+radius = 0.6514667
+material = SubResource("StandardMaterial3D_0a2hk")

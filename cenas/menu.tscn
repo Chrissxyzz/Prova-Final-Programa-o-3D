@@ -1,0 +1,64 @@
+[gd_scene format=3 uid="uid://cvj7puiaxey2t"]
+
+[ext_resource type="Script" uid="uid://bafs0hxllmo3u" path="res://scripts/menu.gd" id="1_64url"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_64url"]
+font_size = 60
+
+[sub_resource type="Theme" id="Theme_nbnbt"]
+default_font_size = 46
+
+[node name="TELA_MENU" type="Control" unique_id=1084052322]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_64url")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1779979718]
+layout_mode = 0
+offset_left = -154.0
+offset_top = -55.0
+offset_right = 1016.0
+offset_bottom = 603.0
+color = Color(0, 0, 0, 1)
+
+[node name="Label" type="Label" parent="." unique_id=713089158]
+layout_mode = 0
+offset_left = 123.0
+offset_top = 101.0
+offset_right = 464.0
+offset_bottom = 184.0
+text = "MAGUINHO"
+label_settings = SubResource("LabelSettings_64url")
+horizontal_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=539964491]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 100.0
+offset_top = -29.0
+offset_right = 289.0
+offset_bottom = 197.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_nbnbt")
+theme_override_constants/separation = 5
+alignment = 1
+
+[node name="ButtonJogar" type="Button" parent="VBoxContainer" unique_id=1401627905]
+layout_mode = 2
+text = "JOGAR"
+
+[node name="Button2sair" type="Button" parent="VBoxContainer" unique_id=919366118]
+layout_mode = 2
+text = "SAIR"
+
+[connection signal="pressed" from="VBoxContainer/ButtonJogar" to="." method="_on_button_jogar_pressed"]
+[connection signal="pressed" from="VBoxContainer/Button2sair" to="." method="_on_button_2_sair_pressed"]

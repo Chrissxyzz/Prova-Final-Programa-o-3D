@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://x1ha5y4n03id"]
+
+[ext_resource type="Script" uid="uid://s24nkog7higr" path="res://scripts/tela_vitoria.gd" id="1_hrlbq"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_hft8k"]
+font_size = 65
+
+[node name="tela_vitoria" type="Control" unique_id=500693571]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_hrlbq")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=798843309]
+layout_mode = 0
+offset_right = 1169.0
+offset_bottom = 671.0
+color = Color(0, 0.26090556, 0.110375784, 1)
+
+[node name="Label" type="Label" parent="." unique_id=539024889]
+layout_mode = 0
+offset_left = 175.0
+offset_top = 139.0
+offset_right = 464.0
+offset_bottom = 229.0
+text = "GANHOU"
+label_settings = SubResource("LabelSettings_hft8k")
+
+[node name="ButtonMENU2" type="Button" parent="." unique_id=1807035546]
+layout_mode = 0
+offset_left = 235.0
+offset_top = 325.0
+offset_right = 420.0
+offset_bottom = 415.0
+theme_override_font_sizes/font_size = 59
+text = "MENU"
+
+[connection signal="pressed" from="ButtonMENU2" to="." method="_on_button_menu_2_pressed"]
